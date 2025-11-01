@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rencana Proyek - Sistem Manajemen Pencucian Mobil & Motor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 RENCANA PROYEK</h1>
+            <p>SISTEM MANAJEMEN PENCUCIAN MOBIL & MOTOR MULTI-CABANG</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>1. GAMBARAN UMUM PROYEK</h2>
+                <p>Aplikasi ini dirancang untuk mengelola operasional bisnis pencucian mobil dan motor yang memiliki 4 cabang dan 1 admin pusat. Sistem akan memungkinkan cabang untuk memasukkan transaksi harian dan memantau pendapatan, sementara admin pusat dapat memantau seluruh transaksi dari semua cabang secara real-time dalam satu dashboard terpadu.</p>
+            </div>
+            
+            <div class="section">
+                <h2>2. TEKNOLOGI YANG DIGUNAKAN</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h4>FRONTEND</h4>
+                        <p>React.js + Vite + Tailwind CSS</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>BACKEND</h4>
+                        <p>Express.js (Node.js)</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>DATABASE</h4>
+                        <p>MySQL / PostgreSQL (via DBeaver)</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>DEPLOYMENT</h4>
+                        <p>Responsif (HP & Laptop)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>3. STRUKTUR ROLE & HAK AKSES</h2>
+                
+                <div class="role-grid">
+                    <div class="role-card admin">
+                        <h4>👨‍💼 ADMIN PUSAT</h4>
+                        <ul class="features-list">
+                            <li>Melihat dashboard utama dengan ringkasan semua cabang</li>
+                            <li>Memantau rekap transaksi harian, bulanan, tahunan dari seluruh cabang</li>
+                            <li>Menampilkan data dalam bentuk card dan chart/grafik</li>
+                            <li>Ekspor laporan ke PDF, Excel, dan Word</li>
+                            <li>Hanya bisa melihat, tidak bisa mengedit transaksi cabang</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="role-card branch">
+                        <h4>🏪 USER CABANG (4 CABANG)</h4>
+                        <ul class="features-list branch-features">
+                            <li>Login dengan akun masing-masing cabang</li>
+                            <li>Input transaksi baru (tanggal, jenis kendaraan, layanan, harga)</li>
+                            <li>Memantau pendapatan harian, bulanan, tahunan cabang sendiri</li>
+                            <li>Ekspor laporan cabang ke PDF, Excel, dan Word</li>
+                            <li>Hanya melihat dan mengelola data cabang sendiri</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>4. FITUR UTAMA</h2>
+                
+                <h3>FRONTEND (REACT + VITE + TAILWINDCSS)</h3>
+                <ul class="features-list">
+                    <li>Halaman login dengan role-based redirect</li>
+                    <li>Dashboard responsif (mobile & desktop)</li>
+                    <li>Form input transaksi sederhana dan cepat</li>
+                    <li>Tampilan chart menggunakan Recharts</li>
+                    <li>Tombol ekspor ke PDF/Excel/Word</li>
+                    <li>Validasi form dan feedback pengguna</li>
+                </ul>
+                
+                <h3>BACKEND (EXPRESS.JS)</h3>
+                <ul class="features-list">
+                    <li>RESTful API untuk autentikasi & otorisasi (JWT)</li>
+                    <li>CRUD transaksi</li>
+                    <li>Agregasi data (pendapatan harian/bulanan/tahunan)</li>
+                    <li>Endpoint untuk ekspor laporan</li>
+                    <li>Validasi input dan keamanan dasar</li>
+                </ul>
+                
+                <h3>DATABASE (DBEAVER SEBAGAI GUI)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TABEL</th>
+                                <th>KOLOM UTAMA</th>
+                                <th>DESKRIPSI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>cabang</strong></td>
+                                <td>id, nama_cabang, alamat, kontak</td>
+                                <td>Data master cabang</td>
+                            </tr>
+                            <tr>
+                                <td><strong>user</strong></td>
+                                <td>id, username, password_hash, role, cabang_id</td>
+                                <td>Akun pengguna dengan role</td>
+                            </tr>
+                            <tr>
+                                <td><strong>transaksi</strong></td>
+                                <td>id, cabang_id, tanggal, jenis_kendaraan, layanan, harga</td>
+                                <td>Transaksi pencucian</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>5. ARSITEKTUR SISTEM</h2>
+                <p style="text-align: center; background: #f8fafc; padding: 20px; border-radius: 10px; margin: 15px 0; font-weight: 600; color: #1e40af;">
+                    [FRONTEND REACT (HP/LAPTOP)] ⇄ HTTPS ⇄ [BACKEND EXPRESS.JS (API)] ⇄ [DATABASE]
+                </p>
+            </div>
+            
+            <div class="section">
+                <h2>6. ROADMAP PENGEMBANGAN</h2>
+                <div class="roadmap">
+                    <div class="phase">
+                        <div class="phase-number">1</div>
+                        <div>
+                            <h4>Desain UI/UX</h4>
+                            <p>Desain dashboard & form input menggunakan Figma, implementasi di React</p>
+                        </div>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-number">2</div>
+                        <div>
+                            <h4>Autentikasi & Routing</h4>
+                            <p>Implementasi login & routing berbasis role</p>
+                        </div>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-number">3</div>
+                        <div>
+                            <h4>Integrasi API</h4>
+                            <p>Integrasi API dummy → ganti dengan Express.js</p>
+                        </div>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-number">4</div>
+                        <div>
+                            <h4>Dashboard & Chart</h4>
+                            <p>Fitur chart & card dashboard untuk admin dan cabang</p>
+                        </div>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-number">5</div>
+                        <div>
+                            <h4>Ekspor Laporan</h4>
+                            <p>Fitur ekspor laporan ke PDF/Excel/Word</p>
+                        </div>
+                    </div>
+                    <div class="phase">
+                        <div class="phase-number">6</div>
+                        <div>
+                            <h4>Testing & Deployment</h4>
+                            <p>Testing komprehensif & deployment ke cloud</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>7. CATATAN TAMBAHAN</h2>
+                <ul class="features-list">
+                    <li>Aplikasi <strong>100% responsif</strong>, bisa digunakan di HP maupun laptop</li>
+                    <li>Admin pusat <strong>tidak bisa mengedit transaksi cabang</strong>, hanya melihat & ekspor</li>
+                    <li>Setiap cabang <strong>hanya melihat dan input data miliknya sendiri</strong></li>
+                    <li>Sistem mendukung <strong>multi-user</strong> dengan session management</li>
+                    <li>Laporan bisa dijadwalkan untuk <strong>ekspor otomatis</strong> (fitur lanjutan)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>DOKUMEN RENCANA PROYEK - SISTEM MANAJEMEN PENCUCIAN MOBIL & MOTOR</p>
+            <p style="margin-top: 8px; font-size: 12px;">Dibuat untuk keperluan pengembangan sistem bisnis pencucian kendaraan</p>
+        </div>
+    </div>
+</body>
+</html>
